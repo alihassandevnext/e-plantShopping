@@ -1,33 +1,49 @@
+/* AboutUs.css */
+
 .about-us-container {
-    width: 1000px;
-    /* margin: 0 auto; */
-    /* padding: 20px; */
-    /* background-color: red; */
-    text-align: justify;
-  }
-  
+  width: 100%; /* Fixed width 1000px hata kar 100% kar diya taaki responsive rahe */
+  max-width: 800px; /* Badi screens par text zyada na phaile uske liye limit */
+  margin: 0 auto;
+  text-align: justify;
+  color: #ffffff; /* Text color white kiya hai taaki background image par clear dikhe */
+}
+
+.about-us-heading {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 20px;
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6); /* Text ko pop karne ke liye shadow */
+}
+
+.about-us-description {
+  font-size: 1.2rem;
+  color: #e8f5e9; /* Light green tint wala white taaki thoda alag lage */
+  margin-bottom: 30px;
+  text-align: center;
+  font-style: italic; /* Tagline ko thoda stylish banaya hai */
+}
+
+.about-us-content {
+  font-size: 1.1rem;
+  line-height: 1.8; /* Lines ke darmiyan thodi space di hai taaki padhne mein aasani ho */
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7); /* Dark shadow taaki image ke upar text mix na ho */
+}
+
+/* Mobile Screens ke liye adjustements */
+@media screen and (max-width: 768px) {
   .about-us-heading {
-    font-size: 32px;
-    font-weight: bold;
-    color: #333;
-    margin-bottom: 20px;
+    font-size: 2rem;
   }
   
   .about-us-description {
-    font-size: 18px;
-    color: #666;
-    margin-bottom: 30px;
-    text-align: center;
+    font-size: 1.1rem;
   }
   
   .about-us-content {
-    font-size: 18px;
-    margin-bottom: 20px;
+    font-size: 1rem;
+    text-align: left; /* Mobile par justify theek nahi lagta, isliye left align kar diya */
   }
-  .plant_logo_right{
-    text-align: right;
-  }
-
-  .plant_logo_left{
-    text-align: left;
-  }
+}
