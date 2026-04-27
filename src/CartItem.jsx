@@ -1,3 +1,4 @@
+import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { removeItem, updateQuantity } from "./CartSlice";
 import "./CartItem.css";
@@ -6,11 +7,13 @@ const CartItem = ({ onContinueShopping }) => {
   const cart = useSelector((state) => state.cart.items);
   const dispatch = useDispatch();
 
+  // State to manage "Coming Soon" message visibility
+  const [showComingSoon, setShowComingSoon] = useState(false);
+
   // Calculate total amount for all products in the cart
   const calculateTotalAmount = () => {
     let total = 0;
     cart.forEach((item) => {
-      // Removing the '$' sign and converting to a float before multiplying by quantity
       total += parseFloat(item.cost.substring(1)) * item.quantity;
     });
     return total.toFixed(2);
@@ -22,7 +25,10 @@ const CartItem = ({ onContinueShopping }) => {
   };
 
   const handleCheckoutShopping = (e) => {
-    alert("Functionality to be added for future reference");
+    // Alert ki jagah state update karein
+    setShowComingSoon(true);
+    // 3 seconds baad message khud gayab ho jaye (optional)
+    setTimeout(() => setShowComingSoon(false), 3000);
   };
 
   const handleIncrement = (item) => {
@@ -43,7 +49,6 @@ const CartItem = ({ onContinueShopping }) => {
     dispatch(removeItem(item.name));
   };
 
-  // Calculate total cost based on quantity for an item
   const calculateTotalCost = (item) => {
     return (parseFloat(item.cost.substring(1)) * item.quantity).toFixed(2);
   };
@@ -90,10 +95,7 @@ const CartItem = ({ onContinueShopping }) => {
           </div>
         ))}
       </div>
-      <div
-        style={{ marginTop: "20px", color: "black" }}
-        className="total_cart_amount"
-      ></div>
+
       <div className="continue_shopping_btn">
         <button
           className="get-started-button"
@@ -108,6 +110,23 @@ const CartItem = ({ onContinueShopping }) => {
         >
           Checkout
         </button>
+
+        {/* Coming Soon Message Box */}
+        {showComingSoon && (
+          <div
+            style={{
+              marginTop: "10px",
+              padding: "10px",
+              backgroundColor: "#4caf50",
+              color: "white",
+              borderRadius: "5px",
+              fontWeight: "bold",
+              textAlign: "center",
+            }}
+          >
+            Coming Soon!
+          </div>
+        )}
       </div>
     </div>
   );
